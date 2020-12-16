@@ -91,7 +91,7 @@ or
 
 # Register
 
-Create an user account.
+Create a user account.
 
 **URL**: `/auth/register/`
 
