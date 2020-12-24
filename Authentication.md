@@ -1,6 +1,12 @@
 
 * [Login](#Login)
 * [Register](#Register)
+* [Send Confirm Email](#Send-Confirm-Email)
+* [Confirm Email](#Confirm-Email)
+* [Send Recovery Email](#Send-Recovery-Email)
+* [Password Recovery](#Password-Recovery)
+* [Reset Password](#Reset-Password)
+* [Refresh Token](#Refresh-Token)
 
 # Login
 
@@ -129,6 +135,8 @@ Create a user account.
 
 **Code**: `200 OK`
 
+If an account email matches the environment variable `OWNER_ACCOUNT`, this account will have the administrator permission.
+
 **Content example**
 
 ```json
@@ -166,3 +174,354 @@ Create a user account.
     ]
 }
 ```
+
+# Send Confirm Email
+
+Sends a unique code to the registered email address used for email confirmation.
+
+**URL**: `/auth/sendconfirmemail/`
+
+**Method**: `POST`
+
+**Auth required**: YES
+
+**Data constraints**: NONE
+
+**Data examples**: NONE
+
+## Success Response
+
+**Code**: `200 OK`
+
+**Content example**
+
+```json
+{
+    "message": "A confirmation email is being sent"
+}
+```
+
+## Error Response
+
+**Condition**: The email is already confirmed and the account is activated.
+
+**Code**: `400 BAD REQUEST`
+
+**Content**:
+
+```json
+{
+    "error": "User already activated"
+}
+```
+
+# Confirm Email
+
+Remove account limits.
+
+**URL**: `/auth/confirmemail/`
+
+**Method**: `POST`
+
+**Auth required**: NO
+
+**Data constraints**
+
+```json
+{
+    "activationCode": "[valid activation code]"
+}
+```
+
+**Data examples**
+
+```json
+{
+    "activationCode": "abcxyz_123"
+}
+```
+
+## Success Response
+
+**Code**: `200 OK`
+
+**Content example**
+
+```json
+{
+    "message": "Email has been successfully confirmed"
+}
+```
+
+## Error Response
+
+**Condition**: The activation code is invalid or expired.
+
+**Code**: `404 NOT FOUND`
+
+**Content**:
+
+```json
+{
+    "error": "Invalid or expired link"
+}
+```
+
+**Condition**: Received data does not meet the requirements.
+
+**Code**: `422 UNPROCESSABLE ENTITY`
+
+**Content**:
+
+```json
+{
+    "error": "Activation code must not be empty"
+}
+```
+
+# Send Recovery Email
+
+Sends a unique code to the given email address used for password recovery.
+
+**URL**: `/auth/sendrecoveryemail/`
+
+**Method**: `POST`
+
+**Auth required**: NO
+
+**Data constraints**
+
+```json
+{
+    "email": "[valid email address]"
+}
+```
+
+**Data examples**
+
+```json
+{
+    "email": "auth@example.com"
+}
+```
+
+## Success Response
+
+**Code**: `200 OK`
+
+**Content example**
+
+```json
+{
+    "message": "A recovery email is being sent"
+}
+```
+
+## Error Response
+
+**Condition**: The user with the given email address does not exist.
+
+**Code**: `404 NOT FOUND`
+
+**Content**:
+
+```json
+{
+    "error": "User not found"
+}
+```
+
+**Condition**: Received data does not meet the requirements.
+
+**Code**: `422 UNPROCESSABLE ENTITY`
+
+**Content**:
+
+```json
+{
+    "errors": [
+        {
+            "value": "[invalid value]",
+            "msg": "[error message]",
+            "param": "email",
+            "location": "body"
+        }
+    ]
+}
+```
+
+# Password Recovery
+
+Check if the recovery code is valid.
+
+**URL**: `/auth/passwordrecovery/`
+
+**Method**: `POST`
+
+**Auth required**: NO
+
+**Data constraints**
+
+```json
+{
+    "recoveryCode": "[valid recovery code]"
+}
+```
+
+**Data examples**
+
+```json
+{
+    "recoveryCode": "abcxyz_123"
+}
+```
+
+## Success Response
+
+**Code**: `200 OK`
+
+**Content example**
+
+```json
+{
+    "message": "Password can be reseted"
+}
+```
+
+## Error Response
+
+**Condition**: The recovery code is invalid or expired.
+
+**Code**: `404 NOT FOUND`
+
+**Content**:
+
+```json
+{
+    "error": "Invalid or expired link"
+}
+```
+
+**Condition**: Recovery code is empty.
+
+**Code**: `422 UNPROCESSABLE ENTITY`
+
+**Content**:
+
+```json
+{
+    "error": "Recovery code must not be empty"
+}
+```
+
+# Reset Password
+
+Get a new password.
+
+**URL**: `/auth/resetpassword/`
+
+**Method**: `POST`
+
+**Auth required**: NO
+
+**Data constraints**
+
+```json
+{
+    "recoveryCode": "[valid recovery code]",
+    "password": "[password in plain text]",
+    "confirmPassword": "[must match the given password]"
+}
+```
+
+**Data examples**
+
+```json
+{
+    "recoveryCode": "abcxyz_123",
+    "password": "abcd1234",
+    "confirmPassword": "abcd1234"
+}
+```
+
+## Success Response
+
+**Code**: `200 OK`
+
+**Content example**
+
+```json
+{
+    "message": "Password has been successfully reseted"
+}
+```
+
+## Error Response
+
+**Condition**: The recovery code is invalid or expired.
+
+**Code**: `404 NOT FOUND`
+
+**Content**:
+
+```json
+{
+    "error": "Invalid or expired link"
+}
+```
+
+**Condition**: Received data does not meet the requirements.
+
+**Code**: `422 UNPROCESSABLE ENTITY`
+
+**Content**:
+
+```json
+{
+    "errors": [
+        {
+            "value": "[invalid value]",
+            "msg": "[error message]",
+            "param": "recoveryCode",
+            "location": "body"
+        },
+        {
+            "value": "[invalid value]",
+            "msg": "[error message]",
+            "param": "password",
+            "location": "body"
+        }
+    ]
+}
+```
+
+# Refresh Token
+
+Generate new access token and refresh token for a user.
+
+**URL**: `/auth/refreshtoken/`
+
+**Method**: `POST`
+
+**Auth required**: YES
+
+**Data constraints**: NONE
+
+**Data examples**: NONE
+
+## Success Response
+
+**Code**: `200 OK`
+
+**Content example**
+
+```json
+{
+    "accessToken": "[generated access token]",
+    "refreshToken": "[generated refresh token]"
+}
+```
+
+## Error Response
+
+No error response except `401 UNAUTHORIZED`
