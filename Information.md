@@ -23,9 +23,9 @@ For getting details from another user.
 }
 ```
 
-For getting details from another user.
-
 **Data examples**
+
+For getting details from another user.
 
 ```json
 {
