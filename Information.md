@@ -56,11 +56,11 @@ For getting details from another user.
 
 ```json
 {
-    "username": "[current username]",
-    "displayName": "[current display name]",
-    "dateOfBirth": "[current date of birth]",
-    "role": "[current role]",
-    "dateAdded": "[current account date and time created]"
+    "username": "[received username]",
+    "displayName": "[received display name]",
+    "dateOfBirth": "[received date of birth]",
+    "role": "[received role]",
+    "dateAdded": "[received account date and time created]"
 }
 ```
 
