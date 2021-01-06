@@ -2,3 +2,4 @@ This page contains explanations of the REST API and detailed instructions on how
 
 * [Authentication](Authentication)
 * [Information](Information)
+* [The Movie Database API](TMDb)

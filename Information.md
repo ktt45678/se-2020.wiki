@@ -8,13 +8,13 @@ Used to get details of the current user or another user.
 
 **URL**: `/user/:id?`
 
+For self-information, id is not required
+
 **Method**: `GET`
 
 **Auth required**: YES
 
 **Permissions required**: **Member** and **Admin**
-
-For self-information, id is not required
 
 ## Success Response
 

@@ -22,7 +22,7 @@ Used to generate access token and refresh token for a user.
 
 ```json
 {
-    "username": "[valid username or email address]",
+    "username": "[valid username from 3-32 chars or email address]",
     "password": "[password in plain text]"
 }
 ```
@@ -109,10 +109,10 @@ Create a user account.
 
 ```json
 {
-    "username": "[valid username in plain text]",
-    "displayName": "[valid display name]",
+    "username": "[3 to 32 chars, alphanumeric]",
+    "displayName": "[less than 32 chars or empty]",
     "email": "[valid email address]",
-    "password": "[password in plain text]",
+    "password": "[8 to 128 chars]",
     "confirmPassword": "[must match the given password]",
     "dateOfBirth": "[valid date of birth in dd-mm-yyyy]"
 }
@@ -135,7 +135,7 @@ Create a user account.
 
 **Code**: `200 OK`
 
-If an account email matches the environment variable `OWNER_ACCOUNT`, this account will have the administrator permission.
+If an account email matches the environment variable `OWNER_EMAIL`, this account will have the administrator permission.
 
 **Content example**
 
@@ -429,7 +429,7 @@ Get a new password.
 ```json
 {
     "recoveryCode": "[valid recovery code]",
-    "password": "[password in plain text]",
+    "password": "[8 to 128 chars]",
     "confirmPassword": "[must match the given password]"
 }
 ```
