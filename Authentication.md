@@ -18,6 +18,8 @@ Used to generate access token and refresh token for a user.
 
 **Auth required**: NO
 
+**Rate limit**: 5 failed requests every 10 min, reset on success
+
 **Data constraints**
 
 ```json
@@ -185,6 +187,8 @@ Sends a unique code to the registered email address used for email confirmation.
 
 **Auth required**: YES
 
+**Rate limit**: 1 request every 2 min, failure doesn't count
+
 **Data constraints**: NONE
 
 **Data examples**: NONE
@@ -288,6 +292,8 @@ Sends a unique code to the given email address used for password recovery.
 **Method**: `POST`
 
 **Auth required**: NO
+
+**Rate limit**: 1 request every 2 min, failure doesn't count
 
 **Data constraints**
 

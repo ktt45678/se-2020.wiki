@@ -1,14 +1,23 @@
 
-* [View](#View)
+* [Details](#Details)
 * [Update](#Update)
+* [Get Avatar](#Get-Avatar)
+* [Upload Avatar](#Upload-Avatar)
+* [Delete Avatar](#Delete-Avatar)
+* [Get Background](#Get-Background)
+* [Upload Background](#Upload-Background)
+* [Delete Background](#Delete-Background)
+* [Get Music](#Get-Music)
+* [Upload Music](#Upload-Music)
+* [Delete Music](#Delete-Music)
 
-# View
+# Details
 
 Used to get details of the current user or another user.
 
 **URL**: `/user/:id?`
 
-For self-information, id is not required
+For current user's information, id is not required
 
 **Method**: `GET`
 
@@ -72,6 +81,8 @@ Used to update the details of the current user.
 **Auth required**: YES
 
 **Permissions required**: **Member** and **Admin**
+
+**Rate limit**: 1 request every 2 min, failure doesn't count
 
 **Data constraints**
 
@@ -164,5 +175,449 @@ Used to update the details of the current user.
             "location": "body"
         }
     ]
+}
+```
+
+# Get Avatar
+
+Get avatar of the current user or another user.
+
+**URL**: `/user/:id?/avatar`
+
+For current user's avatar, id is not required
+
+**Method**: `GET`
+
+**Auth required**: YES
+
+**Permissions required**: **Member** and **Admin**
+
+## Success Response
+
+**Code**: `200 OK`
+
+**Content example**
+
+```json
+{
+    "uri": "[Uri to the avatar, expires in 6 hours]"
+}
+```
+
+## Error Response
+
+**Condition**: If the user account does not exist.
+
+**Code**: `404 NOT FOUND`
+
+**Content**:
+
+```json
+{
+    "error": "User not found"
+}
+```
+
+### Or
+
+**Condition**: If user's avatar does not exist.
+
+**Code**: `404 NOT FOUND`
+
+**Content**:
+
+```json
+{
+    "error": "Avatar not found"
+}
+```
+
+# Upload Avatar
+
+Update current user's avatar.
+
+**URL**: `/user/avatar`
+
+**Method**: `POST`
+
+**Auth required**: YES
+
+**Permissions required**: **Member** and **Admin**
+
+**Rate limit**: 1 request every 5 min, failure doesn't count
+
+**Data constraints**
+
+```json
+{
+    "image": "[jpg, png, gif or bmp file]"
+}
+```
+
+**Data examples**
+
+```json
+{
+    "image": "example.jpg"
+}
+```
+
+## Success Response
+
+**Code**: `200 OK`
+
+**Content example**
+
+```json
+{
+    "message": "Uploaded successfully"
+}
+```
+
+## Error Response
+
+**Condition**: If the file is invalid or does not exist.
+
+**Code**: `400 BAD REQUEST`
+
+**Content**:
+
+```json
+{
+    "error": "[Error message]"
+}
+```
+
+# Delete Avatar
+
+Delete current user's avatar.
+
+**URL**: `/user/avatar`
+
+**Method**: `DELETE`
+
+**Auth required**: YES
+
+**Permissions required**: **Member** and **Admin**
+
+## Success Response
+
+**Code**: `200 OK`
+
+**Content example**
+
+```json
+{
+    "message": "Deleted successfully"
+}
+```
+
+## Error Response
+
+**Condition**: If user's avatar does not exist.
+
+**Code**: `404 NOT FOUND`
+
+**Content**:
+
+```json
+{
+    "error": "Avatar not found"
+}
+```
+
+# Get Background
+
+Get background of the current user or another user.
+
+**URL**: `/user/:id?/background`
+
+For current user's background, id is not required
+
+**Method**: `GET`
+
+**Auth required**: YES
+
+**Permissions required**: **Member** and **Admin**
+
+## Success Response
+
+**Code**: `200 OK`
+
+**Content example**
+
+```json
+{
+    "uri": "[Uri to the background, expires in 6 hours]"
+}
+```
+
+## Error Response
+
+**Condition**: If the user account does not exist.
+
+**Code**: `404 NOT FOUND`
+
+**Content**:
+
+```json
+{
+    "error": "User not found"
+}
+```
+
+### Or
+
+**Condition**: If user's background does not exist.
+
+**Code**: `404 NOT FOUND`
+
+**Content**:
+
+```json
+{
+    "error": "Background not found"
+}
+```
+
+# Upload Background
+
+Update current user's background.
+
+**URL**: `/user/background`
+
+**Method**: `POST`
+
+**Auth required**: YES
+
+**Permissions required**: **Member** and **Admin**
+
+**Rate limit**: 1 request every 5 min, failure doesn't count
+
+**Data constraints**
+
+```json
+{
+    "image": "[jpg, png, gif or bmp file]"
+}
+```
+
+**Data examples**
+
+```json
+{
+    "image": "example.jpg"
+}
+```
+
+## Success Response
+
+**Code**: `200 OK`
+
+**Content example**
+
+```json
+{
+    "message": "Uploaded successfully"
+}
+```
+
+## Error Response
+
+**Condition**: If the file is invalid or does not exist.
+
+**Code**: `400 BAD REQUEST`
+
+**Content**:
+
+```json
+{
+    "error": "[Error message]"
+}
+```
+
+# Delete Background
+
+Delete current user's background.
+
+**URL**: `/user/background`
+
+**Method**: `DELETE`
+
+**Auth required**: YES
+
+**Permissions required**: **Member** and **Admin**
+
+## Success Response
+
+**Code**: `200 OK`
+
+**Content example**
+
+```json
+{
+    "message": "Deleted successfully"
+}
+```
+
+## Error Response
+
+**Condition**: If user's background does not exist.
+
+**Code**: `404 NOT FOUND`
+
+**Content**:
+
+```json
+{
+    "error": "Background not found"
+}
+```
+
+# Get Music
+
+Get music of the current user or another user.
+
+**URL**: `/user/:id?/music`
+
+For current user's music, id is not required
+
+**Method**: `GET`
+
+**Auth required**: YES
+
+**Permissions required**: **Member** and **Admin**
+
+## Success Response
+
+**Code**: `200 OK`
+
+**Content example**
+
+```json
+{
+    "uri": "[Uri to the music, expires in 6 hours]"
+}
+```
+
+## Error Response
+
+**Condition**: If the user account does not exist.
+
+**Code**: `404 NOT FOUND`
+
+**Content**:
+
+```json
+{
+    "error": "User not found"
+}
+```
+
+### Or
+
+**Condition**: If user's music does not exist.
+
+**Code**: `404 NOT FOUND`
+
+**Content**:
+
+```json
+{
+    "error": "Music not found"
+}
+```
+
+# Upload Music
+
+Update current user's music.
+
+**URL**: `/user/music`
+
+**Method**: `POST`
+
+**Auth required**: YES
+
+**Permissions required**: **Member** and **Admin**
+
+**Rate limit**: 1 request every 5 min, failure doesn't count
+
+**Data constraints**
+
+```json
+{
+    "audio": "[mp3, wav, ogg, opus, m4a or webm file]"
+}
+```
+
+**Data examples**
+
+```json
+{
+    "audio": "example.mp3"
+}
+```
+
+## Success Response
+
+**Code**: `200 OK`
+
+**Content example**
+
+```json
+{
+    "message": "Uploaded successfully"
+}
+```
+
+## Error Response
+
+**Condition**: If the file is invalid or does not exist.
+
+**Code**: `400 BAD REQUEST`
+
+**Content**:
+
+```json
+{
+    "error": "[Error message]"
+}
+```
+
+# Delete Music
+
+Delete current user's music.
+
+**URL**: `/user/music`
+
+**Method**: `DELETE`
+
+**Auth required**: YES
+
+**Permissions required**: **Member** and **Admin**
+
+## Success Response
+
+**Code**: `200 OK`
+
+**Content example**
+
+```json
+{
+    "message": "Deleted successfully"
+}
+```
+
+## Error Response
+
+**Condition**: If user's music does not exist.
+
+**Code**: `404 NOT FOUND`
+
+**Content**:
+
+```json
+{
+    "error": "Music not found"
 }
 ```
