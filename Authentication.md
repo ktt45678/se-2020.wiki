@@ -7,6 +7,7 @@
 * [Password Recovery](#Password-Recovery)
 * [Reset Password](#Reset-Password)
 * [Refresh Token](#Refresh-Token)
+* [Revoke Token](#Revoke-Token)
 
 # Login
 
@@ -509,7 +510,7 @@ Generate new access token and refresh token for a user.
 
 **Method**: `POST`
 
-**Auth required**: YES
+**Auth required**: YES (Use refresh token)
 
 **Data constraints**: NONE
 
@@ -530,4 +531,68 @@ Generate new access token and refresh token for a user.
 
 ## Error Response
 
-No error response except `401 UNAUTHORIZED`
+**Condition**: The refresh token is invalid or has been revoked.
+
+**Code**: `401 UNAUTHORIZED`
+
+**Content**:
+
+```json
+{
+    "error": "Account credentials were lost"
+}
+```
+
+### Or
+
+**Condition**: The user's credentials (username/password) have been changed.
+
+**Code**: `401 UNAUTHORIZED`
+
+**Content**:
+
+```json
+{
+    "error": "Account credentials were changed"
+}
+```
+
+# Revoke Token
+
+Revoke refresh token when logging out.
+
+**URL**: `/auth/revoketoken/`
+
+**Method**: `POST`
+
+**Auth required**: YES (Use refresh token)
+
+**Data constraints**: NONE
+
+**Data examples**: NONE
+
+## Success Response
+
+**Code**: `200 OK`
+
+**Content example**
+
+```json
+{
+    "message": "Token has been revoked"
+}
+```
+
+### Or
+
+Refresh token has already been revoked
+
+```json
+{
+    "message": "Token is no longer valid"
+}
+```
+
+## Error Response
+
+If the authorization is valid, there's no other error

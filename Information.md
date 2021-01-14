@@ -276,7 +276,21 @@ Update current user's avatar.
 
 ## Error Response
 
-**Condition**: If the file is invalid or does not exist.
+**Condition**: If the file is invalid.
+
+**Code**: `422 UNPROCESSABLE ENTITY`
+
+**Content**:
+
+```json
+{
+    "error": "[Error message]"
+}
+```
+
+### Or
+
+**Condition**: If the file does not exist.
 
 **Code**: `400 BAD REQUEST`
 
@@ -284,7 +298,7 @@ Update current user's avatar.
 
 ```json
 {
-    "error": "[Error message]"
+    "error": "No file provided"
 }
 ```
 
@@ -424,7 +438,21 @@ Update current user's background.
 
 ## Error Response
 
-**Condition**: If the file is invalid or does not exist.
+**Condition**: If the file is invalid.
+
+**Code**: `422 UNPROCESSABLE ENTITY`
+
+**Content**:
+
+```json
+{
+    "error": "[Error message]"
+}
+```
+
+### Or
+
+**Condition**: If the file does not exist.
 
 **Code**: `400 BAD REQUEST`
 
@@ -432,7 +460,7 @@ Update current user's background.
 
 ```json
 {
-    "error": "[Error message]"
+    "error": "No file provided"
 }
 ```
 
@@ -572,7 +600,21 @@ Update current user's music.
 
 ## Error Response
 
-**Condition**: If the file is invalid or does not exist.
+**Condition**: If the file is invalid.
+
+**Code**: `422 UNPROCESSABLE ENTITY`
+
+**Content**:
+
+```json
+{
+    "error": "[Error message]"
+}
+```
+
+### Or
+
+**Condition**: If the file does not exist.
 
 **Code**: `400 BAD REQUEST`
 
@@ -580,7 +622,7 @@ Update current user's music.
 
 ```json
 {
-    "error": "[Error message]"
+    "error": "No file provided"
 }
 ```
 
