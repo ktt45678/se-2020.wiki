@@ -208,7 +208,7 @@ Sends a unique code to the registered email address used for email confirmation.
 
 ## Error Response
 
-**Condition**: The email is already confirmed and the account is activated.
+**Condition**: Email is already confirmed and account is activated.
 
 **Code**: `400 BAD REQUEST`
 
@@ -326,7 +326,7 @@ Sends a unique code to the given email address used for password recovery.
 
 ## Error Response
 
-**Condition**: The user with the given email address does not exist.
+**Condition**: User with the given email does not exist.
 
 **Code**: `404 NOT FOUND`
 
@@ -397,7 +397,7 @@ Check if the recovery code is valid.
 
 ## Error Response
 
-**Condition**: The recovery code is invalid or expired.
+**Condition**: Recovery code is invalid or expired.
 
 **Code**: `404 NOT FOUND`
 
@@ -465,7 +465,7 @@ Get a new password.
 
 ## Error Response
 
-**Condition**: The recovery code is invalid or expired.
+**Condition**: Recovery code is invalid or expired.
 
 **Code**: `404 NOT FOUND`
 
@@ -531,7 +531,7 @@ Generate new access token and refresh token for a user.
 
 ## Error Response
 
-**Condition**: The refresh token is invalid or has been revoked.
+**Condition**: Refresh token is invalid or has been revoked.
 
 **Code**: `401 UNAUTHORIZED`
 
@@ -545,7 +545,7 @@ Generate new access token and refresh token for a user.
 
 ### Or
 
-**Condition**: The user's credentials (username/password) have been changed.
+**Condition**: User credentials (username/password) have been changed.
 
 **Code**: `401 UNAUTHORIZED`
 

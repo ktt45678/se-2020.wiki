@@ -86,10 +86,7 @@ For `/tmdb/search/movie`
             "title": "[Movie's title]",
             "originalTitle": "[Movie's original title]",
             "overview": "[Movie's description]",
-            "poster": {
-                "path": "[Path to the movie's poster]",
-                "url": "[Url to the movie's poster]"
-            },
+            "posterPath": "[Url to the poster]",
             "releaseDate": "[Release date]",
             "popularity": "[Movie's popularity]"
         }
@@ -110,10 +107,7 @@ For `/tmdb/search/tv`
             "title": "[Show's title]",
             "originalTitle": "[Show's original title]",
             "overview": "[Show's description]",
-            "poster": : {
-                "path": "[Path to the poster]",
-                "url": "[Url to the poster]"
-            },
+            "posterPath": "[Url to the poster]",
             "firstAirDate": "[First air date]",
             "popularity": "[Show's popularity]"
         }
@@ -207,14 +201,8 @@ Use an `id` from [Search](#Search) results to make this request
     "tagline": "[Movie's tagline]",
     "overview": "[Movie's description]",
     "popularity": "[Movie's popularity]",
-    "poster": {
-        "path": "[Path to the poster]",
-        "url": "[Url to the poster]"
-    },
-    "backdrop": {
-        "path": "[Path to the backdrop]",
-        "url": "[Url to the backdrop]"
-    },
+    "posterPath": "[Url to the poster]",
+    "backdropPath": "[Url to the backdrop]",
     "adult": "[true/false]",
     "genres": [
         "[Movie's genre]"
@@ -487,22 +475,10 @@ Use an `id` from [Search](#Search) results to make this request
     "tagline": "[Show's tagline]",
     "overview": "[Show's description]",
     "popularity": "[Show's popularity]",
-    "poster": {
-        "path": "[Path to the poster]",
-        "url": "[Url to the poster]"
-    },
-    "backdrop": {
-        "path": "[Path to the backdrop]",
-        "url": "[Url to the backdrop]"
-    },
+    "posterPath": "[Url to the poster]",
+    "backdropPath": "[Url to the backdrop]",
     "genres": [
         "[Show's genre]"
-    ],
-    "productionCompanies": [
-        {
-            "name": "[Company's name]",
-            "country": "[Conpany's country]"
-        }
     ],
     "firstAirDate": "[Show's first air date]",
     "lastAirDate": "[Show's last air date]",
@@ -518,10 +494,7 @@ Use an `id` from [Search](#Search) results to make this request
             "episodeCount": "[Number of episodes]",
             "name": "[Season's name]",
             "overview": "[Season's description]",
-            "poster": {
-                "path": "[Path to the poster]",
-                "url": "[Url to the poster]"
-            }
+            "posterPath": "[Url to the poster]"
         }
     ]
 }
@@ -584,10 +557,7 @@ Use a `seasonNumber` from [TV details](#TV-details) to make this request
     "seasonNumber": "[Season number]",
     "name": "[Season's name]",
     "overview": "[Season's description]",
-    "poster": {
-        "path": "[Path to the poster]",
-        "url": "[Url to the poster]"
-    },
+    "posterPath": "[Url to the poster]",
     "episodes": [
         {
             "airDate": "[Episode's air date]",
@@ -656,10 +626,7 @@ Use an `episodeNumber` from [TV season](#TV-season) to make this request
     "name": "[Episode's name]",
     "overview": "[Episode's description]",
     "airDate": "[Episode's air date]",
-    "still": {
-        "path": "[Path to the still image]",
-        "url": "[Url to the still image]"
-    }
+    "stillPath": "[Url to the still image]"
 }
 ```
 

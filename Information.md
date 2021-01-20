@@ -17,7 +17,7 @@ Used to get details of the current user or another user.
 
 **URL**: `/user/:id?`
 
-For current user's information, id is not required
+For current user information, id is not required
 
 **Method**: `GET`
 
@@ -58,7 +58,7 @@ For getting details from another user.
 
 ## Error Response
 
-**Condition**: If the user account does not exist.
+**Condition**: If user account does not exist.
 
 **Code**: `404 NOT FOUND`
 
@@ -133,13 +133,14 @@ Used to update the details of the current user.
 {
     "accessToken": "[generated access token]",
     "refreshToken": "[generated refresh token]",
+    "isEmailChanged": "[true/false]",
     "message": "Successfully updated"
 }
 ```
 
 ## Error Response
 
-**Condition**: The current password is incorrect.
+**Condition**: Current password is incorrect.
 
 **Code**: `400 BAD REQUEST`
 
@@ -206,7 +207,7 @@ For current user's avatar, id is not required
 
 ## Error Response
 
-**Condition**: If the user account does not exist.
+**Condition**: If user account does not exist.
 
 **Code**: `404 NOT FOUND`
 
@@ -220,7 +221,7 @@ For current user's avatar, id is not required
 
 ### Or
 
-**Condition**: If user's avatar does not exist.
+**Condition**: If user avatar does not exist.
 
 **Code**: `404 NOT FOUND`
 
@@ -234,7 +235,7 @@ For current user's avatar, id is not required
 
 # Upload Avatar
 
-Update current user's avatar.
+Update current user avatar.
 
 **URL**: `/user/avatar`
 
@@ -304,7 +305,7 @@ Update current user's avatar.
 
 # Delete Avatar
 
-Delete current user's avatar.
+Delete current user avatar.
 
 **URL**: `/user/avatar`
 
@@ -328,7 +329,7 @@ Delete current user's avatar.
 
 ## Error Response
 
-**Condition**: If user's avatar does not exist.
+**Condition**: If user avatar does not exist.
 
 **Code**: `404 NOT FOUND`
 
@@ -368,7 +369,7 @@ For current user's background, id is not required
 
 ## Error Response
 
-**Condition**: If the user account does not exist.
+**Condition**: If user account does not exist.
 
 **Code**: `404 NOT FOUND`
 
@@ -382,7 +383,7 @@ For current user's background, id is not required
 
 ### Or
 
-**Condition**: If user's background does not exist.
+**Condition**: If user background does not exist.
 
 **Code**: `404 NOT FOUND`
 
@@ -396,7 +397,7 @@ For current user's background, id is not required
 
 # Upload Background
 
-Update current user's background.
+Update current user background.
 
 **URL**: `/user/background`
 
@@ -466,7 +467,7 @@ Update current user's background.
 
 # Delete Background
 
-Delete current user's background.
+Delete current user background.
 
 **URL**: `/user/background`
 
@@ -490,7 +491,7 @@ Delete current user's background.
 
 ## Error Response
 
-**Condition**: If user's background does not exist.
+**Condition**: If user background does not exist.
 
 **Code**: `404 NOT FOUND`
 
@@ -508,7 +509,7 @@ Get music of the current user or another user.
 
 **URL**: `/user/:id?/music`
 
-For current user's music, id is not required
+For current user music, id is not required
 
 **Method**: `GET`
 
@@ -530,7 +531,7 @@ For current user's music, id is not required
 
 ## Error Response
 
-**Condition**: If the user account does not exist.
+**Condition**: If user account does not exist.
 
 **Code**: `404 NOT FOUND`
 
@@ -544,7 +545,7 @@ For current user's music, id is not required
 
 ### Or
 
-**Condition**: If user's music does not exist.
+**Condition**: If user music does not exist.
 
 **Code**: `404 NOT FOUND`
 
@@ -558,7 +559,7 @@ For current user's music, id is not required
 
 # Upload Music
 
-Update current user's music.
+Update current user music.
 
 **URL**: `/user/music`
 
@@ -628,7 +629,7 @@ Update current user's music.
 
 # Delete Music
 
-Delete current user's music.
+Delete current user music.
 
 **URL**: `/user/music`
 
@@ -652,7 +653,7 @@ Delete current user's music.
 
 ## Error Response
 
-**Condition**: If user's music does not exist.
+**Condition**: If user music does not exist.
 
 **Code**: `404 NOT FOUND`
 
