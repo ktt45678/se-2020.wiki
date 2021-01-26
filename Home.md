@@ -1,4 +1,12 @@
-This page contains explanations of the REST API and detailed instructions on how to use it.
+This page contains explanations of the API and detailed instructions on how to use it.
+
+# Setup
+
+Make sure you understand the [requirements](https://github.com/ktt45678/se-2020#requirements)
+
+* [Environment](Environment)
+
+# API Endpoints
 
 * [Authentication](Authentication)
 * [Information](Information)
