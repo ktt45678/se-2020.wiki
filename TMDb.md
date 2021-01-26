@@ -207,12 +207,6 @@ Use an `id` from [Search](#Search) results to make this request
     "genres": [
         "[Movie's genre]"
     ],
-    "productionCompanies": [
-        {
-            "name": "[Company's name]",
-            "country": "[Conpany's country]"
-        }
-    ],
     "releaseDate": "[Movie's release date]",
     "runtime": "[Movie's runtime]",
     "status": "[Movie's status]"
