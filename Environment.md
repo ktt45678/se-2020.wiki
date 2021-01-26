@@ -4,9 +4,10 @@
 
 First you need to create a file named `.env`. You can get the required keys from copying content in the `.env.example` file in the root directory. The required values are explained below:
 
-| Key                             | Value                                                                        |
+| Key                             | Explanation                                                                  |
 | ------------------------------- | ---------------------------------------------------------------------------- |
 | PORT                            | Specify the port number for the server to run, default is 3000               |
+| TZ                              | Set default timezone for the server                                          |
 | DATABASE_URL                    | Connection string to connect to the MongoDB instances                        |
 | ACCESS_TOKEN_SECRET             | A secret string required for signing the access token                        |
 | REFRESH_TOKEN_SECRET            | Another secret string required for signing the refresh token                 |
@@ -24,3 +25,7 @@ First you need to create a file named `.env`. You can get the required keys from
 | REDIS_PASSWORD                  | Password to connect to redis server, leave empty if password is not required |
 | IMAGECDN_URL                    | Url to the image CDN, currently using `https://images.weserv.nl/?url=`       |
 | GDRIVE_URL                      | Url to the google drive indexing website                                     |
+
+# Useful links
+
+* [List of TZ values](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
