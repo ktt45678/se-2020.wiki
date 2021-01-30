@@ -291,6 +291,7 @@ Fetch movies and tv shows from the server.
 ```json
 {
     "page": "[Current page]",
+    "totalPages": "[Number of pages]",
     "totalResults": "[Number of results]",
     "results": [
         {
