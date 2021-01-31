@@ -2,6 +2,10 @@
 * [Media details](#Media-details)
 * [Fetch media](#Fetch-media)
 * [Stream media](#Stream-media)
+* [Create movie](#Create-movie)
+* [Create tv show](#Create-tv-show)
+* [Create tv show season](#Create-tv-show-season)
+* [Create tv show episode](#Create-tv-show-episode)
 
 # Media details
 
@@ -115,6 +119,8 @@ Used to get details of the current movie or tv show.
 ```
 
 ### Or
+
+`/media/details/2`
 
 ```json
 {
@@ -422,6 +428,7 @@ Used to get the playable urls of the show.
 [
     {
         "quality": "[Video quality]",
+        "mimeType": "[Video mime type]",
         "url": "[Video url]"
     }
 ]
@@ -469,6 +476,485 @@ Used to get the playable urls of the show.
             "msg": "[error message]",
             "param": "episode",
             "location": "query"
+        }
+    ]
+}
+```
+
+# Create movie
+
+Create a movie.
+
+**URL**: `/media/movie`
+
+**Method**: `POST`
+
+**Auth required**: YES
+
+**Permissions required**: **Admin**
+
+**Data constraints**
+
+```json
+{
+    "tmdbId": "[TMDb id of the movie, optional]",
+    "streamPath": "[Path to the movie folder]",
+    "isPublic": "[true or false]",
+    "override": {
+        "genres": [
+            "[Genre]"
+        ],
+        "tagline": "[Tagline]",
+        "title": "[Title]",
+        "originalTitle": "[Original title]",
+        "overview": "[Overview]",
+        "posterPath": "[Path to the poster, without base url for images on TMDb, with base url for other sites]",
+        "backdropPath": "[Path to the backdrop, without base url for images on TMDb, with base url for other sites]",
+        "popularity": "[Popularity]",
+        "movie": {
+            "runtime": "[Runtime in minutes]",
+            "releaseDate": "[Release date in yyyy-mm-dd]",
+            "status": "[Status]",
+            "adult": "[true or false]"
+        }
+    }
+}
+```
+
+`override` and properties in it are optional.
+
+If `tmdbId` is valid, the movie will be created based on data from TMDb server and overwritten by the values ​​in `override`, otherwise it will be created based on the `override`.
+
+**Data examples**
+
+```json
+{
+    "tmdbId": 123,
+    "streamPath": "/Movies/Example-movie_2002",
+    "isPublic": true,
+    "override": {
+        "genres": [
+            "Action",
+            "Adventure"
+        ],
+        "tagline": "Example tagline.",
+        "title": "Example movie",
+        "originalTitle": "Example movie",
+        "overview": "Example overview",
+        "posterPath": "/poster.jpg",
+        "backdropPath": "/backdrop.jpg",
+        "popularity": 87.86,
+        "movie": {
+            "runtime": 120,
+            "releaseDate": "2002-01-20",
+            "status": "Released",
+            "adult": false
+        }
+    }
+}
+```
+
+## Success Response
+
+**Code**: `200 OK`
+
+**Content example**
+
+```json
+{
+    "_id": "[Id of the created movie]",
+    "message": "Movie has been added successfully"
+}
+```
+
+## Error Response
+
+**Condition**: The requested resource could not be found (imdb id or stream path).
+
+**Code**: `404 NOT FOUND`
+
+**Content**:
+
+```json
+{
+    "error": "Not found"
+}
+```
+
+### Or
+
+**Condition**: Received data does not meet the requirements.
+
+**Code**: `422 UNPROCESSABLE ENTITY`
+
+**Content**:
+
+```json
+{
+    "errors": [
+        {
+            "value": "[invalid value]",
+            "msg": "[error message]",
+            "param": "tmdbId",
+            "location": "body"
+        },
+        {
+            "value": "[invalid value]",
+            "msg": "[error message]",
+            "param": "streamPath",
+            "location": "body"
+        }
+    ]
+}
+```
+
+# Create tv show
+
+Create a tv show.
+
+**URL**: `/media/tv`
+
+**Method**: `POST`
+
+**Auth required**: YES
+
+**Permissions required**: **Admin**
+
+**Data constraints**
+
+```json
+{
+    "tmdbId": "[TMDb id of the show, optional]",
+    "isPublic": "[true or false]",
+    "override": {
+        "genres": [
+            "[Genre]"
+        ],
+        "tagline": "[Tagline]",
+        "title": "[Title]",
+        "originalTitle": "[Original title]",
+        "overview": "[Overview]",
+        "posterPath": "[Path to the poster, without base url for images on TMDb, with base url for other sites]",
+        "backdropPath": "[Path to the backdrop, without base url for images on TMDb, with base url for other sites]",
+        "popularity": "[Popularity]",
+        "tvShow": {
+            "episodeRuntime": [
+                "[Runtime in minutes]"
+            ],
+            "firstAirDate": "[First air date in yyyy-mm-dd]",
+            "lastAirDate": "[Last air date in yyyy-mm-dd]",
+            "status": "[Tv show status]"
+        }
+    }
+}
+```
+
+`override` and properties in it are optional.
+
+If `tmdbId` is valid, the show will be created based on data from TMDb server and overwritten by the values ​​in `override`, otherwise it will be created based on the `override`.
+
+**Data examples**
+
+```json
+{
+    "tmdbId": 123,
+    "isPublic": true,
+    "override": {
+        "genres": [
+            "Comedy",
+            "Santa"
+        ],
+        "tagline": "Example tagline.",
+        "title": "Example show",
+        "originalTitle": "Example tv show",
+        "overview": "Example overview",
+        "posterPath": "/poster.jpg",
+        "backdropPath": "/backdrop.jpg",
+        "popularity": 67.76,
+        "tvShow": {
+            "episodeRuntime": [
+                23,
+                20
+            ],
+            "firstAirDate": "2005-02-12",
+            "lastAirDate": "2005-07-23",
+            "status": "Aired"
+        }
+    }
+}
+```
+
+## Success Response
+
+**Code**: `200 OK`
+
+**Content example**
+
+```json
+{
+    "_id": "[Id of the created show]",
+    "message": "TV Show has been added successfully"
+}
+```
+
+## Error Response
+
+**Condition**: The requested resource could not be found (imdb id).
+
+**Code**: `404 NOT FOUND`
+
+**Content**:
+
+```json
+{
+    "error": "Not found"
+}
+```
+
+### Or
+
+**Condition**: Received data does not meet the requirements.
+
+**Code**: `422 UNPROCESSABLE ENTITY`
+
+**Content**:
+
+```json
+{
+    "errors": [
+        {
+            "value": "[invalid value]",
+            "msg": "[error message]",
+            "param": "tmdbId",
+            "location": "body"
+        }
+    ]
+}
+```
+
+# Create tv show season
+
+Create a season for a tv show.
+
+**URL**: `/media/tv/season`
+
+**Method**: `POST`
+
+**Auth required**: YES
+
+**Permissions required**: **Admin**
+
+**Data constraints**
+
+```json
+{
+    "mediaId": "[Id of the tv show]",
+    "season": "[Season number]",
+    "isPublic": "[true or false]",
+    "override": {
+        "airDate": "[Season air date in yyyy-mm-dd]",
+        "name": "[Season name]",
+        "overview": "[Season overview]",
+        "posterPath": "[Path to the poster, without base url for images on TMDb, with base url for other sites]"
+    }
+}
+```
+
+`override` and properties in it are optional.
+
+If the season is available, it will be created based on data from TMDb server and overwritten by the values ​​in `override`, otherwise it will be created based on the `override`.
+
+**Data examples**
+
+```json
+{
+    "mediaId": 1,
+    "season": 1,
+    "isPublic": true,
+    "override": {
+        "airDate": "2004-01-20",
+        "name": "The begin",
+        "overview": "Season 1 of the tv show",
+        "posterPath": "/poster.jpg"
+    }
+}
+```
+
+## Success Response
+
+**Code**: `200 OK`
+
+**Content example**
+
+```json
+{
+    "message": "Season has been added successfully"
+}
+```
+
+## Error Response
+
+**Condition**: The tv show does not exist.
+
+**Code**: `404 NOT FOUND`
+
+**Content**:
+
+```json
+{
+    "error": "TV Show not found"
+}
+```
+
+### Or
+
+**Condition**: The season has already been added.
+
+**Code**: `422 UNPROCESSABLE ENTITY`
+
+**Content**:
+
+```json
+{
+    "error": "This season has already been added"
+}
+```
+
+### Or
+
+**Condition**: Received data does not meet the requirements.
+
+**Code**: `422 UNPROCESSABLE ENTITY`
+
+**Content**:
+
+```json
+{
+    "errors": [
+        {
+            "value": "[invalid value]",
+            "msg": "[error message]",
+            "param": "mediaId",
+            "location": "body"
+        }
+    ]
+}
+```
+
+# Create tv show episode
+
+Create an episode for a tv show.
+
+**URL**: `/media/tv/episode`
+
+**Method**: `POST`
+
+**Auth required**: YES
+
+**Permissions required**: **Admin**
+
+**Data constraints**
+
+```json
+{
+    "mediaId": "[Id of the tv show]",
+    "season": "[Season number]",
+    "episode": "[Episode number]",
+    "streamPath": "[Path to the episode folder]",
+    "isPublic": "[true or false]",
+    "override": {
+        "airDate": "[Episode air date in yyyy-mm-dd]",
+        "name": "[Episode name]",
+        "overview": "[Episode overview]",
+        "stillPath": "[Path to the still image, without base url for images on TMDb, with base url for other sites]"
+    }
+}
+```
+
+`override` and properties in it are optional.
+
+If the episode is available, it will be created based on data from TMDb server and overwritten by the values ​​in `override`, otherwise it will be created based on the `override`.
+
+**Data examples**
+
+```json
+{
+    "mediaId": 1,
+    "season": 1,
+    "episode": 1,
+    "streamPath": "Tv-Shows/example-show_2004/Season-1/Episode-1/",
+    "isPublic": true,
+    "override": {
+        "airDate": "2004-03-14",
+        "name": "The begin",
+        "overview": "First episode of the season",
+        "stillPath": "/still.jpg"
+    }
+}
+```
+
+## Success Response
+
+**Code**: `200 OK`
+
+**Content example**
+
+```json
+{
+    "message": "Episode has been added successfully"
+}
+```
+
+## Error Response
+
+**Condition**: The tv show or the season does not exist.
+
+**Code**: `404 NOT FOUND`
+
+**Content**:
+
+```json
+{
+    "error": "Not found"
+}
+```
+
+### Or
+
+**Condition**: The episode has already been added.
+
+**Code**: `422 UNPROCESSABLE ENTITY`
+
+**Content**:
+
+```json
+{
+    "error": "This episode has already been added"
+}
+```
+
+### Or
+
+**Condition**: Received data does not meet the requirements.
+
+**Code**: `422 UNPROCESSABLE ENTITY`
+
+**Content**:
+
+```json
+{
+    "errors": [
+        {
+            "value": "[invalid value]",
+            "msg": "[error message]",
+            "param": "mediaId",
+            "location": "body"
+        },
+        {
+            "value": "[invalid value]",
+            "msg": "[error message]",
+            "param": "streamPath",
+            "location": "body"
         }
     ]
 }
