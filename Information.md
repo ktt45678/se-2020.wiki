@@ -193,6 +193,22 @@ For current user's avatar, id is not required
 
 **Permissions required**: **Member** and **Admin**
 
+**Data constraints**
+
+```json
+{
+    "size": "[480, 256 or 128, optional]"
+}
+```
+
+**Data examples**
+
+```json
+{
+    "size": 480
+}
+```
+
 ## Success Response
 
 **Code**: `200 OK`
@@ -354,6 +370,22 @@ For current user's background, id is not required
 **Auth required**: YES
 
 **Permissions required**: **Member** and **Admin**
+
+**Data constraints**
+
+```json
+{
+    "size": "[1920 or 1280, optional]"
+}
+```
+
+**Data examples**
+
+```json
+{
+    "size": 1280
+}
+```
 
 ## Success Response
 
