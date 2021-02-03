@@ -251,7 +251,7 @@ Update current user avatar.
 
 ```json
 {
-    "image": "[jpg, png, gif or bmp file]"
+    "image": "[jpg, png, or gif file with size no larger than 8MiB]"
 }
 ```
 
@@ -259,7 +259,7 @@ Update current user avatar.
 
 ```json
 {
-    "image": "example.jpg"
+    "image": "<select file: example.jpg>"
 }
 ```
 
@@ -413,7 +413,7 @@ Update current user background.
 
 ```json
 {
-    "image": "[jpg, png, gif or bmp file]"
+    "image": "[jpg or png file with size no larger than 8MiB]"
 }
 ```
 
@@ -421,7 +421,7 @@ Update current user background.
 
 ```json
 {
-    "image": "example.jpg"
+    "image": "<select file: example.jpg>"
 }
 ```
 
@@ -525,7 +525,8 @@ For current user music, id is not required
 
 ```json
 {
-    "uri": "[Uri to the music, expires in 6 hours]"
+    "uri": "[Uri to the music, expires in 6 hours]",
+    "mimeType": "[mime type of the music]"
 }
 ```
 
@@ -575,7 +576,7 @@ Update current user music.
 
 ```json
 {
-    "audio": "[mp3, wav, ogg, opus, m4a or webm file]"
+    "audio": "[mp3, wav, ogg, opus, m4a or webm file with size no larger than 12MiB]"
 }
 ```
 
@@ -583,7 +584,7 @@ Update current user music.
 
 ```json
 {
-    "audio": "example.mp3"
+    "audio": "<select file: example.mp3>"
 }
 ```
 
