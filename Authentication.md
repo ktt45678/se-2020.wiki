@@ -504,7 +504,7 @@ Get a new password.
 
 # Refresh Token
 
-Generate new access token and refresh token for a user.
+Generate new access token and refresh token for a user and revoke current refresh token.
 
 **URL**: `/auth/refreshtoken/`
 

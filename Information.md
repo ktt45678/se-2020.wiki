@@ -235,20 +235,6 @@ For current user's avatar, id is not required
 }
 ```
 
-### Or
-
-**Condition**: If user avatar does not exist.
-
-**Code**: `404 NOT FOUND`
-
-**Content**:
-
-```json
-{
-    "error": "Avatar not found"
-}
-```
-
 # Upload Avatar
 
 Update current user avatar.
@@ -413,20 +399,6 @@ For current user's background, id is not required
 }
 ```
 
-### Or
-
-**Condition**: If user background does not exist.
-
-**Code**: `404 NOT FOUND`
-
-**Content**:
-
-```json
-{
-    "error": "Background not found"
-}
-```
-
 # Upload Background
 
 Update current user background.
@@ -573,20 +545,6 @@ For current user music, id is not required
 ```json
 {
     "error": "User not found"
-}
-```
-
-### Or
-
-**Condition**: If user music does not exist.
-
-**Code**: `404 NOT FOUND`
-
-**Content**:
-
-```json
-{
-    "error": "Music not found"
 }
 ```
 
