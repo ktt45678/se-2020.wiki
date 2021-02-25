@@ -6,7 +6,7 @@
 
 # Fetch watchlist
 
-Fetch movies and tv show in the current user's watchlist.
+Fetch movies and tv shows in the current user's watchlist.
 
 **URL**: `/watchlist`
 
@@ -26,13 +26,13 @@ Fetch movies and tv show in the current user's watchlist.
 }
 ```
 
-`sort` must be in the correct format: `field1:-1,field2:1...` and up to 250 characters long, where `-1` is descending and `1` is ascending, default is `createdAt:-1`.
+`sort` must be in the correct format: `field1:-1,field2:1...` and up to 320 characters long, where `-1` is descending and `1` is ascending, default is `createdAt:-1`.
 
 **Data examples**
 
 ```json
 {
-    "sort": "releaseDate:-1,createdAt:-1,title:1",
+    "sort": "media.releaseDate:-1,media.createdAt:-1,media.title:1",
     "page": 1,
     "limit": 30
 }
@@ -146,7 +146,7 @@ Checks if the show has been added to the current user's watchlist.
 
 **Auth required**: YES
 
-**Permissions required**: **Member** and **Admin**
+**Permissions required**: **Member** and **Admin**, **Admin** can access to both public and private shows
 
 **Data examples**
 
@@ -209,7 +209,7 @@ Add a movie or tv show to the current user's watch list.
 
 **Auth required**: YES
 
-**Permissions required**: **Member** and **Admin**
+**Permissions required**: **Member** and **Admin**, **Admin** can access to both public and private shows
 
 **Data constraints**
 
@@ -218,8 +218,6 @@ Add a movie or tv show to the current user's watch list.
     "mediaId": "[Id of the show]"
 }
 ```
-
-`sort` must be in the correct format: `field1:-1,field2:1...` and up to 250 characters long, where `-1` is descending and `1` is ascending, default is `createdAt:-1`.
 
 **Data examples**
 
@@ -288,7 +286,7 @@ Delete a movie or tv show from the current user's watch list.
 
 **Auth required**: YES
 
-**Permissions required**: **Member** and **Admin**
+**Permissions required**: **Member** and **Admin**, **Admin** can access to both public and private shows
 
 **Data examples**
 
@@ -317,6 +315,20 @@ Delete a movie or tv show from the current user's watch list.
 ```json
 {
     "error": "Media not found"
+}
+```
+
+### Or
+
+**Condition**: User do not have permission to delete the media from watchlist.
+
+**Code**: `403 FORBIDDEN`
+
+**Content**:
+
+```json
+{
+    "error": "You do not have permission to delete this media from watchlist"
 }
 ```
 

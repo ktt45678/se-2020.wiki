@@ -82,7 +82,7 @@ Count the total number of ratings on a show.
 
 **Method**: `GET`
 
-**Auth required**: **Admin** to access private shows, **Others** can access to public shows
+**Auth required**: **Admin** to access private shows, **Others** can access to public ones
 
 **Data examples**
 
@@ -96,8 +96,8 @@ Count the total number of ratings on a show.
 
 ```json
 {
-    "liked": "Number of likes",
-    "disliked": "Number of dislikes"
+    "liked": "[Number of likes]",
+    "disliked": "[Number of dislikes]"
 }
 ```
 
@@ -140,7 +140,7 @@ Count the total number of ratings on a show.
 
 Rate a show.
 
-**URL**: `/rating/:mediaId/rate`
+**URL**: `/rating`
 
 **Method**: `POST`
 
@@ -152,17 +152,17 @@ Rate a show.
 
 ```json
 {
+    "mediaId": "[Id of the show]",
     "rating": "[like/dislike/none]"
 }
 ```
 
 **Data examples**
 
-`/rating/1/rate`
-
 ```json
 {
-    "rating": "[like]"
+    "mediaId": 1,
+    "rating": "like"
 }
 ```
 

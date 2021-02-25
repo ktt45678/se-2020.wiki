@@ -25,7 +25,7 @@ Used to get details of the current movie or tv show.
 
 **Auth required**: NO
 
-**Permissions required**: **Admin** to access private shows, **Others** can access to public shows
+**Permissions required**: **Admin** to access private shows, **Others** can access to public ones
 
 **Data constraints**
 
@@ -35,7 +35,7 @@ Used to get details of the current movie or tv show.
 }
 ```
 
-`exclusions` must be in the correct format: `field1,field2,field3...` and up to 250 characters long.
+`exclusions` must be in the correct format: `field1,field2,field3...` and up to 320 characters long.
 
 **Data examples**
 
@@ -266,7 +266,7 @@ Fetch movies and tv shows from the server.
 
 **Auth required**: NO
 
-**Permissions required**: **Admin** to access private shows, **Others** can access to public shows
+**Permissions required**: **Admin** to access private shows, **Others** can access to public ones
 
 **Data constraints**
 
@@ -281,7 +281,7 @@ Fetch movies and tv shows from the server.
 }
 ```
 
-`sort` must be in the correct format: `field1:-1,field2:1...` and up to 250 characters long, where `-1` is descending and `1` is ascending, default is `createdAt:-1`.
+`sort` must be in the correct format: `field1:-1,field2:1...` and up to 320 characters long, where `-1` is descending and `1` is ascending, default is `createdAt:-1`.
 
 **Data examples**
 
@@ -404,7 +404,7 @@ Used to get the playable urls of the show.
 
 **Auth required**: NO
 
-**Permissions required**: **Admin** to access private shows, **Others** can access to public shows
+**Permissions required**: **Admin** to access private shows, **Others** can access to public ones
 
 **Data constraints**
 
