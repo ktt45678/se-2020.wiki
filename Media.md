@@ -277,7 +277,8 @@ Fetch movies and tv shows from the server.
     "genre": "[A valid genre, optional]",
     "sort": "[Sort string, optional]",
     "page": "[Page number, between 1 and 10000, optional]",
-    "limit": "[Limit results per page, between 1 and 50, optional]"
+    "limit": "[Limit results per page, between 1 and 50, optional]",
+    "includeEpisodes": "[Include episodes for TV Shows in results, true or false, optional]"
 }
 ```
 
@@ -292,7 +293,8 @@ Fetch movies and tv shows from the server.
     "genre": "Comedy",
     "sort": "releaseDate:-1,createdAt:-1,title:1",
     "page": 1,
-    "limit": 30
+    "limit": 30,
+    "includeEpisodes": false
 }
 ```
 
